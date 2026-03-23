@@ -1,0 +1,61 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AssetType {
+  EQUITY
+  CRYPTO
+}
+
+model Holding {
+  id              String    @id @default(cuid())
+  symbol          String
+  displayName     String?
+  assetType       AssetType
+  units           Decimal   @db.Decimal(20, 8)
+  displayOrder    Int
+  providerAssetId String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@unique([symbol, assetType])
+  @@index([displayOrder])
+}
+
+model QuoteCache {
+  id              String    @id @default(cuid())
+  symbol          String
+  assetType       AssetType
+  providerAssetId String?
+  currency        String
+  price           Decimal   @db.Decimal(20, 8)
+  changeAmount    Decimal   @db.Decimal(20, 8)
+  changePercent   Decimal   @db.Decimal(10, 4)
+  source          String
+  fetchedAt       DateTime
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@unique([symbol, assetType])
+  @@index([fetchedAt])
+}
+
+model FxRate {
+  id         String   @id @default(cuid())
+  currency   String   @unique
+  rateToEur  Decimal  @db.Decimal(20, 10)
+  fetchedAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}

@@ -1,0 +1,9 @@
+.git
+.next
+coverage
+node_modules
+playwright-report
+src/generated/prisma
+test-results
+stock-tracker-app
+npm-debug.log*

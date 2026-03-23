@@ -1,0 +1,19 @@
+[
+  {
+    "symbol": "NVDA",
+    "name": "NVIDIA Corporation",
+    "quantity": 10,
+    "assetType": "equity"
+  },
+  {
+    "symbol": "BTC",
+    "name": "Bitcoin",
+    "quantity": 0.1,
+    "assetType": "crypto"
+  },
+  {
+    "symbol": "ETH",
+    "name": "Ethereum",
+    "quantity": 1.5
+  }
+]
